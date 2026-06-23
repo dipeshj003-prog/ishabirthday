@@ -1,0 +1,1090 @@
+/* ==============================
+   GOOGLE FONT
+================================*/
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ==============================
+RESET
+================================*/
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+background:#050505;
+color:#fff;
+overflow-x:hidden;
+
+}
+
+/*==============================
+SCROLL BAR
+===============================*/
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+
+background:gold;
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#111;
+
+}
+
+/*==============================
+LOADER
+===============================*/
+
+#loader{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+
+}
+
+.loader-content{
+
+text-align:center;
+
+}
+
+.loader-content h1{
+
+font-size:60px;
+font-family:'Cinzel',serif;
+color:gold;
+text-shadow:0 0 20px gold;
+
+animation:glow 2s infinite;
+
+}
+
+.loader-content p{
+
+margin-top:20px;
+font-size:18px;
+color:white;
+
+}
+
+/*==============================
+HEADER
+===============================*/
+
+header{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 10%;
+background:rgba(0,0,0,.65);
+backdrop-filter:blur(10px);
+z-index:999;
+
+}
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+.logo{
+
+font-size:28px;
+font-family:'Cinzel',serif;
+font-weight:bold;
+color:gold;
+
+}
+
+nav ul{
+
+display:flex;
+gap:30px;
+list-style:none;
+
+}
+
+nav ul li a{
+
+text-decoration:none;
+color:white;
+font-size:18px;
+transition:.4s;
+
+}
+
+nav ul li a:hover{
+
+color:gold;
+
+}
+
+/*==============================
+HERO
+===============================*/
+
+.hero{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:120px 8%;
+gap:100px;
+
+background:
+linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.85)),
+url("isha6.jpg.jpeg") no-repeat center center fixed;
+
+background-size:cover;
+background-position: center;
+
+}
+
+.hero-left{
+
+flex:1;
+display:flex;
+justify-content:center;
+
+}
+
+.photo-frame{
+
+width:370px;
+height:470px;
+padding:12px;
+
+border:5px solid gold;
+
+border-radius:50% 50% 45% 45%;
+
+overflow:hidden;
+
+box-shadow:
+
+0 0 20px gold,
+0 0 40px #d4af37,
+0 0 80px rgba(255,215,0,.5);
+
+animation:float 5s ease-in-out infinite;
+
+}
+
+.photo-frame img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+
+}
+
+.hero-right{
+
+flex:1;
+
+}
+
+.hero-right h3{
+
+font-size:35px;
+color:#f4d03f;
+font-family:'Cinzel',serif;
+
+}
+
+.hero-right h1{
+
+font-size:70px;
+font-family:'Cinzel',serif;
+
+color:gold;
+
+margin:20px 0;
+
+text-shadow:
+
+0 0 10px gold,
+0 0 40px gold;
+
+}
+
+.hero-right p{
+
+font-size:19px;
+line-height:1.8;
+margin-bottom:35px;
+
+}
+
+.hero-right button{
+
+padding:18px 45px;
+
+font-size:18px;
+
+border:none;
+
+background:gold;
+
+color:#000;
+
+border-radius:40px;
+
+cursor:pointer;
+
+font-weight:700;
+
+transition:.4s;
+
+}
+
+.hero-right button:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+
+0 0 15px gold,
+0 0 40px gold;
+
+}
+
+/*==============================
+GIFT SECTION
+===============================*/
+
+#giftSection{
+
+padding:120px 10%;
+text-align:center;
+
+}
+
+.gift-box{
+
+font-size:120px;
+color:gold;
+animation:bounce 2s infinite;
+cursor:pointer;
+
+}
+
+.birthday-card{
+
+max-width:900px;
+
+margin:50px auto;
+
+padding:50px;
+
+background:#111;
+
+border:2px solid gold;
+
+border-radius:20px;
+
+box-shadow:0 0 25px gold;
+
+}
+
+.birthday-card h2{
+
+font-size:45px;
+
+color:gold;
+
+margin-bottom:20px;
+
+font-family:'Cinzel',serif;
+
+}
+
+.birthday-card p{
+
+font-size:18px;
+line-height:2;
+
+}
+
+/*==============================
+GALLERY
+===============================*/
+
+#gallery{
+
+padding:120px 8%;
+
+}
+
+#gallery h2{
+
+text-align:center;
+font-size:55px;
+font-family:'Cinzel',serif;
+color:gold;
+
+margin-bottom:60px;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:35px;
+
+}
+
+.card{
+
+height:380px;
+
+overflow:hidden;
+
+border-radius:20px;
+
+border:3px solid gold;
+
+transition:.5s;
+
+box-shadow:0 0 20px rgba(255,215,0,.4);
+
+}
+
+.card:hover{
+
+transform:translateY(-12px) scale(1.05);
+
+box-shadow:
+
+0 0 20px gold,
+
+0 0 50px gold;
+
+}
+
+.card img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+
+}
+
+/*==============================
+FOOTER
+===============================*/
+
+footer{
+
+padding:60px;
+text-align:center;
+background:#000;
+
+border-top:2px solid gold;
+
+}
+
+footer h2{
+
+font-size:35px;
+color:gold;
+
+font-family:'Cinzel',serif;
+
+}
+
+footer p{
+
+margin-top:15px;
+
+}
+
+/*==============================
+ANIMATIONS
+===============================*/
+
+@keyframes glow{
+
+0%{text-shadow:0 0 10px gold;}
+
+50%{text-shadow:0 0 35px gold;}
+
+100%{text-shadow:0 0 10px gold;}
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+
+}
+
+@keyframes bounce{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+
+}
+
+/*==============================
+RESPONSIVE
+===============================*/
+
+@media(max-width:991px){
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+gap:60px;
+
+}
+
+.hero-right h1{
+
+font-size:50px;
+
+}
+
+.photo-frame{
+
+width:280px;
+height:360px;
+
+}
+
+nav ul{
+
+display:none;
+
+}
+
+}
+
+
+/* ============================
+   FLOATING HEARTS
+============================ */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ff4d6d;
+    font-size:18px;
+    animation:heartFloat linear infinite;
+    opacity:.8;
+}
+
+@keyframes heartFloat{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    15%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ============================
+ GOLD PARTICLES
+============================ */
+
+#particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        radial-gradient(circle,#ffd700 1px,transparent 1px);
+    background-size:40px 40px;
+    opacity:.15;
+    animation:particlesMove 18s linear infinite;
+    z-index:0;
+}
+
+@keyframes particlesMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+/* ============================
+ GLASS CARD
+============================ */
+
+.glass-card{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,215,0,.3);
+
+box-shadow:0 0 25px rgba(255,215,0,.25);
+
+border-radius:25px;
+
+padding:40px;
+
+}
+
+/* ============================
+ MESSAGE
+============================ */
+
+#message{
+
+padding:120px 10%;
+
+text-align:center;
+
+}
+
+#message h2{
+
+font-size:50px;
+
+color:gold;
+
+margin-bottom:40px;
+
+font-family:'Cinzel',serif;
+
+}
+
+.letter{
+
+max-width:900px;
+
+margin:auto;
+
+padding:50px;
+
+background:#111;
+
+border:2px solid gold;
+
+border-radius:20px;
+
+box-shadow:0 0 35px rgba(255,215,0,.5);
+
+}
+
+.letter p{
+
+font-size:20px;
+
+line-height:2;
+
+}
+
+/* ============================
+ TIMELINE
+============================ */
+
+#timeline{
+
+padding:120px 8%;
+
+}
+
+#timeline h2{
+
+text-align:center;
+
+font-size:55px;
+
+margin-bottom:60px;
+
+color:gold;
+
+font-family:'Cinzel',serif;
+
+}
+
+.timeline{
+
+position:relative;
+
+max-width:1000px;
+
+margin:auto;
+
+}
+
+.timeline::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:0;
+
+width:4px;
+
+height:100%;
+
+background:gold;
+
+transform:translateX(-50%);
+
+}
+
+.timeline-item{
+
+width:45%;
+
+padding:30px;
+
+margin-bottom:40px;
+
+background:#111;
+
+border:2px solid gold;
+
+border-radius:20px;
+
+box-shadow:0 0 20px rgba(255,215,0,.4);
+
+}
+
+.timeline-item:nth-child(odd){
+
+margin-left:0;
+
+}
+
+.timeline-item:nth-child(even){
+
+margin-left:55%;
+
+}
+
+.timeline-item h3{
+
+color:gold;
+
+margin-bottom:15px;
+
+}
+
+/* ============================
+ MUSIC BUTTON
+============================ */
+
+.music{
+
+padding:80px;
+
+text-align:center;
+
+}
+
+.music button{
+
+padding:18px 45px;
+
+font-size:20px;
+
+background:gold;
+
+color:#000;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:.4s;
+
+}
+
+.music button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 30px gold;
+
+}
+
+/* ============================
+ STAR BACKGROUND
+============================ */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.35) 1px,transparent 2px),
+radial-gradient(circle at 80% 30%,rgba(255,255,255,.4) 1px,transparent 2px),
+radial-gradient(circle at 60% 70%,rgba(255,255,255,.3) 1px,transparent 2px);
+
+background-size:300px 300px;
+
+opacity:.25;
+
+pointer-events:none;
+
+animation:stars 10s linear infinite;
+
+}
+
+@keyframes stars{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-60px);
+}
+
+}
+
+/* ============================
+ GOLD BUTTON
+============================ */
+
+.gold-btn{
+
+background:linear-gradient(135deg,#ffd700,#c9a227);
+
+padding:16px 35px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.gold-btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 0 30px gold;
+
+}
+
+/* ============================
+ PHOTO HOVER
+============================ */
+
+.photo-frame:hover{
+
+transform:scale(1.05);
+
+transition:.5s;
+
+box-shadow:
+0 0 30px gold,
+0 0 70px #d4af37;
+
+}
+
+/* ============================
+ CARD HOVER
+============================ */
+
+.card{
+
+transition:.5s;
+
+}
+
+.card:hover img{
+
+transform:scale(1.15);
+
+transition:.5s;
+
+}
+
+/* ===========================
+   VIDEO SECTION
+=========================== */
+
+.video-section{
+
+padding:100px 8%;
+
+text-align:center;
+
+}
+
+.video-section h2{
+
+font-size:50px;
+
+color:gold;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:40px;
+
+}
+
+.video-frame{
+
+max-width:900px;
+
+margin:auto;
+
+padding:8px;
+
+border:4px solid gold;
+
+border-radius:30px;
+
+box-shadow:
+
+0 0 20px gold,
+
+0 0 50px rgba(255,215,0,.5);
+
+overflow:hidden;
+
+background:#000;
+
+}
+
+.video-frame video{
+
+width:30%;
+
+display:block;
+
+border-radius:20px;
+
+}
+
+.video-frame{
+    width:90%;
+    max-width:850px;
+    aspect-ratio:4/3;
+    margin:auto;
+    padding:8px;
+    border:4px solid #FFD700;
+    border-radius:30px;
+    background:linear-gradient(145deg,#2b2b2b,#000);
+    box-shadow:
+        0 0 20px gold,
+        0 0 50px rgba(255,215,0,.5),
+        inset 0 0 15px rgba(255,215,0,.3);
+    overflow:hidden;
+}
+
+.video-frame video{
+    width: 100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:22px;
+}
+
+/* ============================
+ RESPONSIVE
+============================ */
+
+@media(max-width:768px){
+
+.timeline::before{
+
+left:20px;
+
+}
+
+.timeline-item{
+
+width:100%;
+
+margin-left:0 !important;
+
+padding-left:50px;
+
+}
+
+#message h2{
+
+font-size:35px;
+
+}
+
+.hero-right h1{
+
+font-size:40px;
+
+}
+
+}
+@media(max-width:768px){
+
+.hero{
+
+flex-direction:column;
+
+padding:120px 20px;
+
+text-align:center;
+
+}
+
+.photo-frame{
+
+width:250px;
+
+height:320px;
+
+}
+
+.hero-right h1{
+
+font-size:38px;
+
+}
+
+.hero-right h3{
+
+font-size:22px;
+
+}
+
+.hero-right p{
+
+font-size:16px;
+
+}
+
+.video-frame{
+
+width:100%;
+
+}
+
+.gallery-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+.developer-credit{
+    position:fixed;
+    top:3px;          /* वर */
+    right:15px;        /* उजवीकडे */
+
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(8px);
+
+    color:#FFD700;
+
+    border:1px solid rgba(255,215,0,.4);
+    border-radius:12px;
+
+    padding:10px 15px;
+
+    font-size:12px;
+    font-family:'Poppins',sans-serif;
+
+    text-align:right;
+
+    z-index:9999;
+
+    box-shadow:0 0 15px rgba(255,215,0,.3);
+
+    animation:fadeInDown 1s ease;
+}
+
+.developer-credit strong{
+    color:#fff;
+}
+
+.developer-credit span{
+    color:#FFD700;
+    font-size:11px;
+}
+
+@keyframes fadeInDown
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+    .developer-credit{
+        font-size:10px;
+        top:10px;
+        right:10px;
+        padding:8px 12px;
+    }
+}

@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Quicksand',sans-serif;background:#fff0f6;overflow-x:hidden;}
+
+/* ===================== CRASH CARD SCREEN ===================== */
+#crash-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#1a0030 0%,#3d0050 40%,#6a005a 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+/* Stars */
+.star-field{position:absolute;inset:0;pointer-events:none;}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle-star 2s ease-in-out infinite;}
+@keyframes twinkle-star{0%,100%{opacity:.2;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+
+/* Crash card */
+.crash-card{
+  position:relative;
+  width:340px;max-width:90vw;
+  background:linear-gradient(145deg,#ff80c0,#ff3399,#cc0077);
+  border-radius:28px;
+  padding:2.5rem 2rem 2rem;
+  text-align:center;
+  box-shadow:0 0 60px rgba(255,80,180,0.7),0 0 120px rgba(255,80,180,0.3);
+  animation:float-card 3s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+@keyframes float-card{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-18px) rotate(1deg);}}
+
+/* Crack lines SVG overlay */
+.crash-card .cracks{
+  position:absolute;inset:0;pointer-events:none;border-radius:28px;overflow:hidden;opacity:0;
+  transition:opacity .3s;
+}
+.crash-card.cracking .cracks{opacity:1;}
+
+.crash-card-emoji{font-size:3.5rem;display:block;margin-bottom:.6rem;animation:bounce-emoji 1.5s ease-in-out infinite;}
+@keyframes bounce-emoji{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-10px) scale(1.1);}}
+
+.crash-card h2{font-family:'Dancing Script',cursive;font-size:2.1rem;color:#fff;margin-bottom:.4rem;text-shadow:0 2px 12px rgba(0,0,0,.3);}
+.crash-card p{color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.6;margin-bottom:1.4rem;}
+
+.crack-btn{
+  background:#fff;color:#cc0077;
+  border:none;border-radius:50px;
+  padding:12px 32px;font-size:1rem;font-weight:700;font-family:'Quicksand',sans-serif;
+  cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.25);
+  transition:transform .15s,box-shadow .15s;
+  letter-spacing:.5px;
+}
+.crack-btn:hover{transform:scale(1.06);box-shadow:0 6px 28px rgba(0,0,0,.35);}
+.crack-btn:active{transform:scale(.97);}
+
+/* Shatter pieces */
+.shatter-container{position:fixed;inset:0;pointer-events:none;z-index:10000;display:none;}
+.shard{
+  position:absolute;
+  transform-origin:center center;
+  animation:shard-fly 1.2s cubic-bezier(.22,.61,.36,1) forwards;
+}
+@keyframes shard-fly{
+  0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1);}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(.2);}
+}
+
+/* ===================== MAIN PAGE ===================== */
+#main-page{display:none;opacity:0;transition:opacity .8s;}
+#main-page.visible{opacity:1;}
+
+/* Confetti canvas */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+
+/* ===== HERO SECTION ===== */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,#ffe0f0 0%,#f3c6e8 30%,#d8b4fe 70%,#c4b5fd 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1rem;position:relative;overflow:hidden;z-index:2;
+}
+.hero-bg-circles .circle{
+  position:absolute;border-radius:50%;opacity:.18;
+  animation:pulse-circle 4s ease-in-out infinite;
+}
+@keyframes pulse-circle{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+
+/* Surprise card */
+.surprise-card{
+  position:relative;
+  width:360px;max-width:92vw;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-radius:30px;
+  overflow:hidden;
+  box-shadow:0 12px 60px rgba(200,50,150,.25);
+  animation:reveal-up .9s cubic-bezier(.22,.61,.36,1) both;
+  z-index:2;
+}
+@keyframes reveal-up{from{opacity:0;transform:translateY(60px) scale(.92);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+/* Image placeholder inside surprise card */
+.card-image-area{
+  width:100%;height:200px;
+  background:linear-gradient(135deg,#ff80c0,#b04aff,#ff3399);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.card-image-area img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none;}
+.image-placeholder-text{color:rgba(255,255,255,.9);font-size:.85rem;text-align:center;z-index:1;padding:1rem;}
+.image-placeholder-text span{font-size:2.5rem;display:block;margin-bottom:.4rem;}
+
+.upload-label{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(255,255,255,.25);backdrop-filter:blur(8px);
+  color:#fff;border:1.5px solid rgba(255,255,255,.5);
+  border-radius:20px;padding:5px 14px;font-size:.78rem;font-weight:600;
+  cursor:pointer;z-index:2;transition:background .2s;
+}
+.upload-label:hover{background:rgba(255,255,255,.4);}
+#img-upload{display:none;}
+
+.card-body{padding:1.5rem 1.6rem 1.8rem;text-align:center;}
+.card-body .balloons-row{font-size:2rem;margin-bottom:.6rem;display:flex;justify-content:center;gap:.5rem;}
+.card-body .balloons-row span{animation:sway-balloon 3s ease-in-out infinite;}
+.card-body .balloons-row span:nth-child(2){animation-delay:.5s;}
+.card-body .balloons-row span:nth-child(3){animation-delay:1s;}
+@keyframes sway-balloon{0%,100%{transform:rotate(-8deg) translateY(0);}50%{transform:rotate(8deg) translateY(-8px);}}
+
+.big-title{font-family:'Dancing Script',cursive;font-size:2.6rem;font-weight:700;
+  background:linear-gradient(135deg,#e91e8c,#9c27b0);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.2;margin-bottom:.3rem;}
+.card-subtitle{color:#a0429e;font-size:.95rem;font-weight:500;margin-bottom:1rem;}
+
+.name-form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1rem;}
+.name-form input{
+  padding:9px 16px;border-radius:50px;border:2px solid #f48fb1;
+  font-family:'Quicksand',sans-serif;font-size:.95rem;color:#880e4f;
+  outline:none;width:180px;background:#fff8fb;
+}
+.name-form input:focus{border-color:#e91e8c;}
+.name-form button{
+  padding:9px 20px;border-radius:50px;border:none;
+  background:linear-gradient(135deg,#e91e8c,#9c27b0);
+  color:#fff;font-family:'Quicksand',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;
+  transition:transform .15s,opacity .15s;
+}
+.name-form button:hover{opacity:.88;transform:scale(1.04);}
+
+.dynamic-name{font-family:'Dancing Script',cursive;font-size:2rem;color:#ad1457;display:block;margin-bottom:.4rem;}
+.wish-msg{font-size:.92rem;color:#6d4c6d;line-height:1.7;}
+
+/* ===== SCROLL DOWN ARROW ===== */
+.scroll-hint{margin-top:2rem;display:flex;flex-direction:column;align-items:center;color:#a0429e;font-size:.85rem;gap:6px;animation:fade-bob 2s ease-in-out infinite;}
+@keyframes fade-bob{0%,100%{opacity:1;transform:translateY(0);}50%{opacity:.5;transform:translateY(6px);}}
+.scroll-hint .arrow-down{font-size:1.5rem;}
+
+/* ===== CARTOON SECTION ===== */
+.cartoon-section{
+  padding:4rem 1rem 3rem;
+  background:linear-gradient(180deg,#fff0fb 0%,#f3e5ff 100%);
+  text-align:center;position:relative;z-index:2;
+  overflow:hidden;
+}
+.section-title{
+  font-family:'Dancing Script',cursive;font-size:2.4rem;
+  color:#ad1457;margin-bottom:.4rem;
+}
+.section-sub{color:#9c27b0;font-size:1rem;margin-bottom:2.5rem;}
+
+.bro-sis-stage{
+  position:relative;width:100%;max-width:700px;margin:0 auto;height:320px;
+}
+
+/* Ground */
+.ground{
+  position:absolute;bottom:0;left:0;right:0;height:70px;
+  background:linear-gradient(180deg,#a8edbd 0%,#6bc98a 100%);
+  border-radius:12px;
+}
+.ground::before{
+  content:'';position:absolute;top:-18px;left:0;right:0;height:20px;
+  background:radial-gradient(ellipse 40px 20px at 50% 100%,#a8edbd,transparent) repeat-x;
+  background-size:80px 20px;
+}
+
+/* Brother cartoon */
+.bro-char{
+  position:absolute;bottom:60px;left:10%;
+  animation:walk-in-bro 1.5s cubic-bezier(.22,.61,.36,1) both, idle-bro 2s ease-in-out 1.5s infinite;
+  transform-origin:bottom center;
+}
+@keyframes walk-in-bro{from{left:-15%;opacity:0;}to{left:10%;opacity:1;}}
+@keyframes idle-bro{0%,100%{transform:rotate(0deg);}50%{transform:rotate(1.5deg);}}
+
+/* Sister cartoon */
+.sis-char{
+  position:absolute;bottom:60px;right:10%;
+  animation:walk-in-sis 1.5s cubic-bezier(.22,.61,.36,1) .4s both, idle-sis 2s ease-in-out 2s infinite;
+  transform-origin:bottom center;
+}
+@keyframes walk-in-sis{from{right:-15%;opacity:0;}to{right:10%;opacity:1;}}
+@keyframes idle-sis{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-1.5deg);}}
+
+/* Speech bubble */
+.speech-bro,.speech-sis{
+  position:absolute;
+  background:#fff;border-radius:16px;padding:8px 14px;
+  font-size:.82rem;color:#880e4f;font-weight:600;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(200,50,150,.2);
+  animation:pop-bubble .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.speech-bro{top:-10px;left:0;animation-delay:.8s;}
+.speech-sis{top:-10px;right:0;animation-delay:1.2s;}
+@keyframes pop-bubble{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+.speech-bro::after,.speech-sis::after{
+  content:'';position:absolute;bottom:-8px;
+  width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #fff;
+}
+.speech-bro::after{left:16px;}
+.speech-sis::after{right:16px;}
+
+/* Gift and cake in middle */
+.center-items{
+  position:absolute;bottom:65px;left:50%;transform:translateX(-50%);
+  display:flex;gap:14px;align-items:flex-end;
+  animation:pop-up 1s cubic-bezier(.34,1.56,.64,1) 1s both;
+}
+@keyframes pop-up{from{opacity:0;transform:translateX(-50%) scale(.3) translateY(40px);}to{opacity:1;transform:translateX(-50%) scale(1) translateY(0);}}
+.center-items span{font-size:3rem;}
+
+/* Floating hearts */
+.float-heart{
+  position:absolute;font-size:1.3rem;
+  animation:heart-float 3s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes heart-float{0%{opacity:0;transform:translateY(0);}30%{opacity:1;}100%{opacity:0;transform:translateY(-120px) scale(.6);}}
+
+/* ===== PHOTO FRAMES SECTION ===== */
+.frames-section{
+  padding:4rem 1rem 5rem;
+  background:linear-gradient(180deg,#f3e5ff 0%,#ffe0f0 100%);
+  position:relative;z-index:2;
+  overflow:hidden;
+}
+.frames-section .section-title{color:#7b1fa2;}
+
+.frames-grid{
+  display:flex;flex-direction:column;gap:3rem;
+  max-width:600px;margin:0 auto;
+  padding-top:1rem;
+}
+
+.photo-frame{
+  background:#fff;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 8px 40px rgba(170,50,200,.2);
+  opacity:0;
+  transform:translateY(60px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);
+  position:relative;
+}
+.photo-frame.in-view{opacity:1;transform:translateY(0);}
+
+.frame-cartoon-bar{
+  padding:1rem;
+  display:flex;align-items:center;gap:10px;
+}
+.frame-cartoon-char{font-size:2.6rem;animation:wobble-char 2.5s ease-in-out infinite;}
+@keyframes wobble-char{0%,100%{transform:rotate(0);}25%{transform:rotate(-8deg);}75%{transform:rotate(8deg);}}
+
+.frame-cartoon-bar .frame-cartoon-name{
+  font-family:'Dancing Script',cursive;font-size:1.3rem;color:#880e4f;
+}
+
+.frame-image-area{
+  width:100%;height:210px;
+  background:linear-gradient(135deg,#ffb3da,#dda0f5,#ff80c0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.frame-image-area img{width:100%;height:100%;object-fit:cover;display:none;}
+.frame-placeholder{color:rgba(255,255,255,.9);text-align:center;z-index:1;}
+.frame-placeholder .ph-icon{font-size:2.2rem;display:block;margin-bottom:.3rem;}
+.frame-placeholder p{font-size:.8rem;}
+
+.frame-upload-label{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(255,255,255,.3);backdrop-filter:blur(6px);
+  color:#fff;border:1.5px solid rgba(255,255,255,.6);
+  border-radius:20px;padding:4px 12px;font-size:.75rem;font-weight:700;cursor:pointer;
+}
+
+.frame-wishes{
+  padding:1rem 1.4rem 1.4rem;
+  background:#fff8fb;
+  border-top:2px dashed #f8b4d9;
+}
+.frame-wishes .wish-chip{
+  display:inline-block;
+  background:linear-gradient(135deg,#ff80c0,#b04aff);
+  color:#fff;border-radius:50px;padding:5px 14px;font-size:.82rem;font-weight:600;
+  margin:4px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(135deg,#1a0030,#6a005a);
+  padding:3rem 1rem 2rem;
+  text-align:center;position:relative;z-index:2;overflow:hidden;
+}
+footer .footer-balloons{font-size:2rem;display:flex;justify-content:center;gap:1rem;margin-bottom:1rem;}
+footer .footer-balloons span{animation:sway-balloon 3s ease-in-out infinite;}
+footer .footer-title{font-family:'Dancing Script',cursive;font-size:2rem;color:#ff80c0;margin-bottom:.5rem;}
+footer p{color:rgba(255,255,255,.7);font-size:.88rem;}
+
+/* ===== FIREWORK CANVAS ===== */
+#fw-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* ===== UTILITY ===== */
+.sparkle-strip{display:flex;justify-content:center;gap:8px;font-size:1.3rem;margin:1.2rem 0;}
+.sparkle-strip span{animation:twinkle-star 1.5s ease-in-out infinite;}
+.sparkle-strip span:nth-child(2){animation-delay:.3s;}
+.sparkle-strip span:nth-child(3){animation-delay:.6s;}
+.sparkle-strip span:nth-child(4){animation-delay:.9s;}
+.sparkle-strip span:nth-child(5){animation-delay:1.2s;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:500px){
+  .bro-sis-stage{height:260px;}
+  .bro-char,.sis-char{transform:scale(.85);}
+}
+</style>
+</head>
+<body>
+
+<!-- =================== CRASH SCREEN =================== -->
+<div id="crash-screen">
+  <canvas id="fw-canvas"></canvas>
+
+  <!-- Star field -->
+  <div class="star-field" id="star-field"></div>
+
+  <!-- Floating emojis background -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+    <span style="position:absolute;top:8%;left:6%;font-size:2rem;animation:sway-balloon 4s ease-in-out infinite;">🌸</span>
+    <span style="position:absolute;top:15%;right:8%;font-size:1.8rem;animation:sway-balloon 3.5s ease-in-out .6s infinite;">✨</span>
+    <span style="position:absolute;bottom:20%;left:4%;font-size:2rem;animation:sway-balloon 5s ease-in-out 1s infinite;">🎀</span>
+    <span style="position:absolute;bottom:15%;right:5%;font-size:2rem;animation:sway-balloon 4.5s ease-in-out .3s infinite;">💫</span>
+    <span style="position:absolute;top:50%;left:2%;font-size:1.5rem;animation:sway-balloon 3s ease-in-out .8s infinite;">🌺</span>
+    <span style="position:absolute;top:60%;right:3%;font-size:1.5rem;animation:sway-balloon 3.8s ease-in-out .4s infinite;">🦋</span>
+  </div>
+
+  <!-- Shatter container -->
+  <div class="shatter-container" id="shatter"></div>
+
+  <!-- The crash card -->
+  <div class="crash-card" id="crash-card">
+    <!-- SVG crack overlay -->
+    <svg class="cracks" id="crack-svg" viewBox="0 0 340 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2">
+        <polyline points="170,0 145,60 180,90 120,160 155,200 100,300" stroke-dasharray="0" id="crack1"/>
+        <polyline points="170,0 200,70 165,95 220,180 185,220 240,300" stroke-dasharray="0" id="crack2"/>
+        <polyline points="0,100 60,120 30,150 80,170" stroke-dasharray="0" id="crack3"/>
+        <polyline points="340,80 280,110 310,145 260,165" stroke-dasharray="0" id="crack4"/>
+        <polyline points="50,250 120,240 90,280 170,300" stroke-dasharray="0" id="crack5"/>
+        <polyline points="290,260 220,245 250,275 180,300" stroke-dasharray="0" id="crack6"/>
+      </g>
+    </svg>
+
+    <span class="crash-card-emoji">🎁</span>
+    <h2>A Special Surprise Awaits!</h2>
+    <p>There's something magical hidden inside just for you...<br>Are you brave enough to find out? 💝</p>
+    <button class="crack-btn" id="crack-btn" onclick="startCrack()">🔨 Crack It Open!</button>
+  </div>
+
+  <p style="color:rgba(255,255,255,.5);font-size:.8rem;margin-top:1.5rem;position:relative;z-index:2;">Tap the button to reveal your surprise 🌟</p>
+</div>
+
+<!-- =================== MAIN PAGE =================== -->
+<div id="main-page">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ===== HERO / SURPRISE CARD ===== -->
+  <section class="hero">
+    <div class="hero-bg-circles">
+      <div class="circle" style="width:300px;height:300px;background:#ff80c0;top:-80px;left:-80px;"></div>
+      <div class="circle" style="width:200px;height:200px;background:#b04aff;bottom:-50px;right:-60px;animation-delay:1.2s;"></div>
+      <div class="circle" style="width:150px;height:150px;background:#ff3399;top:40%;left:60%;animation-delay:.6s;"></div>
+    </div>
+
+    <div class="surprise-card">
+      <!-- Image area -->
+      <div class="card-image-area" id="hero-img-area">
+        <img id="hero-img" src="" alt="Birthday photo"/>
+        <div class="image-placeholder-text" id="hero-placeholder">
+          <span>📷</span>
+          Add her photo here!<br>
+          <small style="opacity:.8">Click the button below to upload</small>
+        </div>
+        <label class="upload-label" for="hero-upload">+ Add Photo</label>
+        <input type="file" id="hero-upload" accept="image/*" style="display:none;"/>
+      </div>
+
+      <div class="card-body">
+        <div class="balloons-row">
+          <span>🎈</span><span>🎀</span><span>🎈</span>
+        </div>
+        <div class="big-title">Happy Birthday!</div>
+        <div class="card-subtitle">Wishing you the most magical day 🌸</div>
+
+        <div class="name-form">
+          <input type="text" id="nameInput" placeholder="Enter her name..." maxlength="30"/>
+          <button onclick="updateName()">Send Wishes ✨</button>
+        </div>
+
+        <span class="dynamic-name" id="wishName">Princess 🎀</span>
+        <p class="wish-msg" id="wishText">On this wonderful day, may your heart be filled with joy, your soul with peace, and your life with endless love. You deserve everything beautiful!</p>
+      </div>
+    </div>
+
+    <div class="sparkle-strip">
+      <span>✨</span><span>💫</span><span>⭐</span><span>💫</span><span>✨</span>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll for more surprises</span>
+      <span class="arrow-down">⬇</span>
+    </div>
+  </section>
+
+  <!-- ===== BRO - SIS CARTOON SECTION ===== -->
+  <section class="cartoon-section">
+    <div class="section-title">From Bro & Sis 💕</div>
+    <div class="section-sub">We love you so much! 🎉</div>
+
+    <div class="bro-sis-stage" id="bro-sis-stage">
+      <!-- Ground -->
+      <div class="ground"></div>
+
+      <!-- Floating hearts -->
+      <span class="float-heart" style="left:45%;bottom:200px;animation-delay:0s;">💗</span>
+      <span class="float-heart" style="left:38%;bottom:180px;animation-delay:1s;">💖</span>
+      <span class="float-heart" style="left:52%;bottom:190px;animation-delay:2s;">💕</span>
+      <span class="float-heart" style="left:30%;bottom:220px;animation-delay:.5s;">✨</span>
+      <span class="float-heart" style="left:60%;bottom:210px;animation-delay:1.5s;">🌸</span>
+
+      <!-- Center items -->
+      <div class="center-items">
+        <span title="Gift">🎁</span>
+        <span title="Cake" style="font-size:3.6rem;">🎂</span>
+        <span title="Flowers">💐</span>
+      </div>
+
+      <!-- Brother -->
+      <div class="bro-char" id="bro-char">
+        <div style="position:relative;">
+          <div class="speech-bro">Happy Birthday Sis! 🎉</div>
+          <!-- SVG Boy Cartoon -->
+          <svg width="100" height="170" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <rect x="28" y="80" width="44" height="55" rx="10" fill="#4fc3f7"/>
+            <!-- Head -->
+            <circle cx="50" cy="52" r="28" fill="#ffcc80"/>
+            <!-- Hair -->
+            <path d="M22 44 Q30 20 50 22 Q70 20 78 44" fill="#5d4037" stroke="#5d4037" stroke-width="2"/>
+            <rect x="22" y="40" width="56" height="10" rx="5" fill="#5d4037"/>
+            <!-- Eyes -->
+            <circle cx="40" cy="52" r="5" fill="#fff"/>
+            <circle cx="60" cy="52" r="5" fill="#fff"/>
+            <circle cx="41" cy="53" r="2.5" fill="#1a237e"/>
+            <circle cx="61" cy="53" r="2.5" fill="#1a237e"/>
+            <!-- Blush -->
+            <ellipse cx="34" cy="60" rx="5" ry="3" fill="#ef9a9a" opacity=".6"/>
+            <ellipse cx="66" cy="60" rx="5" ry="3" fill="#ef9a9a" opacity=".6"/>
+            <!-- Smile -->
+            <path d="M40 65 Q50 73 60 65" stroke="#e65100" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Ears -->
+            <ellipse cx="22" cy="52" rx="5" ry="7" fill="#ffcc80"/>
+            <ellipse cx="78" cy="52" rx="5" ry="7" fill="#ffcc80"/>
+            <!-- Arms -->
+            <rect x="6" y="82" width="22" height="12" rx="6" fill="#4fc3f7" transform="rotate(-20 6 82)"/>
+            <rect x="72" y="82" width="22" height="12" rx="6" fill="#4fc3f7" transform="rotate(20 72 82)"/>
+            <!-- Legs -->
+            <rect x="32" y="128" width="14" height="36" rx="7" fill="#1565c0"/>
+            <rect x="54" y="128" width="14" height="36" rx="7" fill="#1565c0"/>
+            <!-- Shoes -->
+            <ellipse cx="39" cy="165" rx="11" ry="6" fill="#212121"/>
+            <ellipse cx="61" cy="165" rx="11" ry="6" fill="#212121"/>
+            <!-- Star badge -->
+            <text x="43" y="115" font-size="14" text-anchor="middle" fill="#fff">★</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Sister -->
+      <div class="sis-char" id="sis-char">
+        <div style="position:relative;">
+          <div class="speech-sis">You're the best! 💖</div>
+          <!-- SVG Girl Cartoon -->
+          <svg width="100" height="180" viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Skirt -->
+            <path d="M26 110 Q30 158 50 160 Q70 158 74 110Z" fill="#f06292"/>
+            <!-- Body -->
+            <rect x="28" y="80" width="44" height="38" rx="10" fill="#f48fb1"/>
+            <!-- Head -->
+            <circle cx="50" cy="52" r="28" fill="#ffcc80"/>
+            <!-- Hair long -->
+            <path d="M22 44 Q20 90 25 120" stroke="#8d4b00" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M78 44 Q80 90 75 120" stroke="#8d4b00" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M22 44 Q30 20 50 22 Q70 20 78 44" fill="#8d4b00"/>
+            <rect x="22" y="40" width="56" height="10" rx="5" fill="#8d4b00"/>
+            <!-- Hair bow -->
+            <ellipse cx="50" cy="26" rx="14" ry="8" fill="#e91e8c"/>
+            <circle cx="50" cy="26" r="4" fill="#ff80c0"/>
+            <!-- Eyes -->
+            <circle cx="40" cy="52" r="5" fill="#fff"/>
+            <circle cx="60" cy="52" r="5" fill="#fff"/>
+            <circle cx="41" cy="53" r="2.5" fill="#1a237e"/>
+            <circle cx="61" cy="53" r="2.5" fill="#1a237e"/>
+            <!-- Lashes -->
+            <line x1="36" y1="47" x2="34" y2="44" stroke="#5d4037" stroke-width="1.5"/>
+            <line x1="40" y1="46" x2="39" y2="43" stroke="#5d4037" stroke-width="1.5"/>
+            <line x1="44" y1="47" x2="44" y2="44" stroke="#5d4037" stroke-width="1.5"/>
+            <line x1="56" y1="47" x2="56" y2="44" stroke="#5d4037" stroke-width="1.5"/>
+            <line x1="60" y1="46" x2="61" y2="43" stroke="#5d4037" stroke-width="1.5"/>
+            <line x1="64" y1="47" x2="66" y2="44" stroke="#5d4037" stroke-width="1.5"/>
+            <!-- Blush -->
+            <ellipse cx="34" cy="60" rx="5" ry="3" fill="#ef9a9a" opacity=".7"/>
+            <ellipse cx="66" cy="60" rx="5" ry="3" fill="#ef9a9a" opacity=".7"/>
+            <!-- Smile -->
+            <path d="M40 65 Q50 74 60 65" stroke="#c62828" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Ears -->
+            <ellipse cx="22" cy="52" rx="5" ry="7" fill="#ffcc80"/>
+            <ellipse cx="78" cy="52" rx="5" ry="7" fill="#ffcc80"/>
+            <!-- Earrings -->
+            <circle cx="22" cy="60" r="3" fill="#e91e8c"/>
+            <circle cx="78" cy="60" r="3" fill="#e91e8c"/>
+            <!-- Arms -->
+            <rect x="4" y="84" width="24" height="12" rx="6" fill="#f48fb1" transform="rotate(-25 4 84)"/>
+            <rect x="72" y="84" width="24" height="12" rx="6" fill="#f48fb1" transform="rotate(25 72 84)"/>
+            <!-- Legs -->
+            <rect x="34" y="155" width="12" height="22" rx="6" fill="#f8bbd0"/>
+            <rect x="54" y="155" width="12" height="22" rx="6" fill="#f8bbd0"/>
+            <!-- Shoes -->
+            <ellipse cx="40" cy="177" rx="10" ry="5" fill="#e91e8c"/>
+            <ellipse cx="60" cy="177" rx="10" ry="5" fill="#e91e8c"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHOTO FRAMES SECTION ===== -->
+  <section class="frames-section">
+    <div class="section-title">Birthday Memories 📸</div>
+    <div class="section-sub">Add your favorite photos! 🌟</div>
+
+    <div class="frames-grid" id="frames-grid">
+
+      <!-- Frame 1 -->
+      <div class="photo-frame" data-frame="1">
+        <div class="frame-cartoon-bar" style="background:#fff0fa;">
+          <span class="frame-cartoon-char">🦄</span>
+          <div>
+            <div class="frame-cartoon-name">Magical Memories</div>
+            <div style="font-size:.78rem;color:#9c27b0;">Shine like a unicorn ✨</div>
+          </div>
+        </div>
+        <div class="frame-image-area" style="background:linear-gradient(135deg,#ff80c0,#b04aff);">
+          <img id="frame1-img" src="" alt="Photo 1"/>
+          <div class="frame-placeholder">
+            <span class="ph-icon">🦄</span>
+            <p>Add your magical photo here</p>
+          </div>
+          <label class="frame-upload-label" for="frame1-upload">📷 Add Photo</label>
+          <input type="file" id="frame1-upload" accept="image/*" style="display:none;" onchange="loadFrameImg(this,'frame1-img','frame1-placeholder')"/>
+          <span id="frame1-placeholder"></span>
+        </div>
+        <div class="frame-wishes">
+          <span class="wish-chip">🌟 You're magical!</span>
+          <span class="wish-chip">💜 Stay fabulous</span>
+          <span class="wish-chip">✨ Dream big always</span>
+        </div>
+      </div>
+
+      <!-- Frame 2 -->
+      <div class="photo-frame" data-frame="2">
+        <div class="frame-cartoon-bar" style="background:#f0fff4;">
+          <span class="frame-cartoon-char">🌸</span>
+          <div>
+            <div class="frame-cartoon-name">Beautiful Moments</div>
+            <div style="font-size:.78rem;color:#388e3c;">Bloom forever 🌺</div>
+          </div>
+        </div>
+        <div class="frame-image-area" style="background:linear-gradient(135deg,#a8edbd,#5dcaa5);">
+          <img id="frame2-img" src="" alt="Photo 2"/>
+          <div class="frame-placeholder">
+            <span class="ph-icon">🌸</span>
+            <p>Your beautiful moment</p>
+          </div>
+          <label class="frame-upload-label" for="frame2-upload">📷 Add Photo</label>
+          <input type="file" id="frame2-upload" accept="image/*" style="display:none;" onchange="loadFrameImg(this,'frame2-img','frame2-placeholder')"/>
+          <span id="frame2-placeholder"></span>
+        </div>
+        <div class="frame-wishes">
+          <span class="wish-chip" style="background:linear-gradient(135deg,#4caf50,#81c784);">🌸 You bloom beautifully</span>
+          <span class="wish-chip" style="background:linear-gradient(135deg,#00897b,#26a69a);">💚 Kind & caring</span>
+          <span class="wish-chip" style="background:linear-gradient(135deg,#43a047,#66bb6a);">🌺 Nature loves you</span>
+        </div>
+      </div>
+
+      <!-- Frame 3 -->
+      <div class="photo-frame" data-frame="3">
+        <div class="frame-cartoon-bar" style="background:#fff8e1;">
+          <span class="frame-cartoon-char">⭐</span>
+          <div>
+            <div class="frame-cartoon-name">Shining Star</div>
+            <div style="font-size:.78rem;color:#f57c00;">Born to sparkle 💫</div>
+          </div>
+        </div>
+        <div class="frame-image-area" style="background:linear-gradient(135deg,#ffd54f,#ef9f27);">
+          <img id="frame3-img" src="" alt="Photo 3"/>
+          <div class="frame-placeholder">
+            <span class="ph-icon">⭐</span>
+            <p>Your shining moment</p>
+          </div>
+          <label class="frame-upload-label" for="frame3-upload">📷 Add Photo</label>
+          <input type="file" id="frame3-upload" accept="image/*" style="display:none;" onchange="loadFrameImg(this,'frame3-img','frame3-placeholder')"/>
+          <span id="frame3-placeholder"></span>
+        </div>
+        <div class="frame-wishes">
+          <span class="wish-chip" style="background:linear-gradient(135deg,#ff9800,#ffa726);">⭐ You're a star!</span>
+          <span class="wish-chip" style="background:linear-gradient(135deg,#f57c00,#fb8c00);">🌟 Bright & brilliant</span>
+          <span class="wish-chip" style="background:linear-gradient(135deg,#e65100,#ff7043);">💫 Shine every day</span>
+        </div>
+      </div>
+
+      <!-- Frame 4 -->
+      <div class="photo-frame" data-frame="4">
+        <div class="frame-cartoon-bar" style="background:#fce4ec;">
+          <span class="frame-cartoon-char">🎂</span>
+          <div>
+            <div class="frame-cartoon-name">Birthday Queen</div>
+            <div style="font-size:.78rem;color:#c2185b;">Crown on, always 👑</div>
+          </div>
+        </div>
+        <div class="frame-image-area" style="background:linear-gradient(135deg,#f48fb1,#e91e8c);">
+          <img id="frame4-img" src="" alt="Photo 4"/>
+          <div class="frame-placeholder">
+            <span class="ph-icon">👑</span>
+            <p>The birthday queen!</p>
+          </div>
+          <label class="frame-upload-label" for="frame4-upload">📷 Add Photo</label>
+          <input type="file" id="frame4-upload" accept="image/*" style="display:none;" onchange="loadFrameImg(this,'frame4-img','frame4-placeholder')"/>
+          <span id="frame4-placeholder"></span>
+        </div>
+        <div class="frame-wishes">
+          <span class="wish-chip">👑 You're the queen!</span>
+          <span class="wish-chip">🎂 Sweet as cake</span>
+          <span class="wish-chip">💖 Love you always</span>
+          <span class="wish-chip">🎉 Party all day!</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-balloons">
+      <span>🎈</span><span>🎀</span><span>🎂</span><span>🎀</span><span>🎈</span>
+    </div>
+    <div class="footer-title">Made with ❤️ just for you!</div>
+    <p>May every wish come true this birthday 🌟</p>
+    <div class="sparkle-strip" style="margin-top:1rem;">
+      <span>✨</span><span>💫</span><span>⭐</span><span>💫</span><span>✨</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ===================== STARS ===================== */
+(function(){
+  const sf = document.getElementById('star-field');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1+Math.random()*3;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;`;
+    sf.appendChild(s);
+  }
+})();
+
+/* ===================== FIREWORKS on crash screen ===================== */
+const fwCanvas = document.getElementById('fw-canvas');
+const fwCtx = fwCanvas.getContext('2d');
+fwCanvas.width = window.innerWidth;
+fwCanvas.height = window.innerHeight;
+
+const particles = [];
+function Particle(x,y,color){
+  this.x=x; this.y=y;
+  this.vx=(Math.random()-0.5)*6;
+  this.vy=(Math.random()-0.5)*6-3;
+  this.alpha=1; this.color=color;
+  this.r=2+Math.random()*2;
+}
+function launchFirework(){
+  const x=50+Math.random()*(fwCanvas.width-100);
+  const y=50+Math.random()*(fwCanvas.height*0.6);
+  const hue=Math.random()*360;
+  const color=`hsl(${hue},100%,65%)`;
+  for(let i=0;i<40;i++) particles.push(new Particle(x,y,color));
+}
+function animateFireworks(){
+  fwCtx.fillStyle='rgba(26,0,48,0.18)';
+  fwCtx.fillRect(0,0,fwCanvas.width,fwCanvas.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; p.alpha-=0.018;
+    fwCtx.globalAlpha=Math.max(0,p.alpha);
+    fwCtx.fillStyle=p.color;
+    fwCtx.beginPath();
+    fwCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    fwCtx.fill();
+    if(p.alpha<=0) particles.splice(i,1);
+  }
+  fwCtx.globalAlpha=1;
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+setInterval(launchFirework,600);
+
+/* ===================== CRACK ANIMATION ===================== */
+let cracking=false;
+function startCrack(){
+  if(cracking) return;
+  cracking=true;
+  const card=document.getElementById('crash-card');
+  const btn=document.getElementById('crack-btn');
+  btn.textContent='💥 Cracking...';
+  btn.disabled=true;
+
+  // Show cracks
+  card.classList.add('cracking');
+
+  // Animate crack SVG lines
+  const cracks=document.querySelectorAll('#crack-svg polyline');
+  cracks.forEach((c,i)=>{
+    const len=c.getTotalLength?c.getTotalLength():300;
+    c.style.strokeDasharray=len;
+    c.style.strokeDashoffset=len;
+    c.style.transition=`stroke-dashoffset 0.4s ease ${i*0.1}s`;
+    setTimeout(()=>{c.style.strokeDashoffset=0;},50);
+  });
+
+  // Shake card
+  card.style.transition='transform 0.1s ease-in-out';
+  let shakes=0;
+  const shakeInterval=setInterval(()=>{
+    shakes++;
+    card.style.transform=`translateY(${Math.sin(shakes)*6}px) rotate(${(Math.random()-0.5)*4}deg) scale(${1+Math.random()*0.03})`;
+    if(shakes>18){
+      clearInterval(shakeInterval);
+      shatterCard();
+    }
+  },60);
+}
+
+function shatterCard(){
+  const card=document.getElementById('crash-card');
+  const shatter=document.getElementById('shatter');
+  shatter.style.display='block';
+  const rect=card.getBoundingClientRect();
+  const colors=['#ff80c0','#b04aff','#ff3399','#ff80ab','#ea80fc','#e040fb','#fff'];
+  const count=30;
+  for(let i=0;i<count;i++){
+    const shard=document.createElement('div');
+    const size=20+Math.random()*60;
+    const cx=rect.left+Math.random()*rect.width;
+    const cy=rect.top+Math.random()*rect.height;
+    const angle=Math.random()*360;
+    const points=[];
+    const sides=3+Math.floor(Math.random()*4);
+    for(let j=0;j<sides;j++){
+      const a=(j/sides)*360+Math.random()*30;
+      const r=size*(.4+Math.random()*.6);
+      points.push(`${50+r*Math.cos(a*Math.PI/180)}% ${50+r*Math.sin(a*Math.PI/180)}%`);
+    }
+    const tx=(Math.random()-0.5)*600;
+    const ty=(Math.random()-0.5)*600;
+    const rot=(Math.random()-0.5)*720;
+    shard.className='shard';
+    shard.style.cssText=`
+      left:${cx}px;top:${cy}px;
+      width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      clip-path:polygon(${points.join(',')});
+      transform:rotate(${angle}deg);
+      --tx:${tx}px;--ty:${ty}px;--rot:${rot}deg;
+      animation-delay:${Math.random()*0.2}s;
+    `;
+    shatter.appendChild(shard);
+  }
+  // Hide crash screen and show main
+  setTimeout(()=>{
+    document.getElementById('crash-screen').style.transition='opacity 0.6s';
+    document.getElementById('crash-screen').style.opacity='0';
+    setTimeout(()=>{
+      document.getElementById('crash-screen').style.display='none';
+      showMain();
+    },600);
+  },900);
+}
+
+function showMain(){
+  const main=document.getElementById('main-page');
+  main.style.display='block';
+  setTimeout(()=>main.classList.add('visible'),50);
+  startConfetti();
+  initScrollObserver();
+}
+
+/* ===================== CONFETTI ===================== */
+const confCanvas=document.getElementById('confetti-canvas');
+const confCtx=confCanvas.getContext('2d');
+confCanvas.width=window.innerWidth;
+confCanvas.height=window.innerHeight;
+
+const confPieces=[];
+const confColors=['#f48fb1','#ce93d8','#ff80c0','#e040fb','#ff6ec7','#ea80fc','#b04aff','#ff3399','#ffab40'];
+
+function ConfPiece(){
+  this.x=Math.random()*confCanvas.width;
+  this.y=-10;
+  this.size=6+Math.random()*10;
+  this.color=confColors[Math.floor(Math.random()*confColors.length)];
+  this.speed=1.5+Math.random()*3;
+  this.angle=Math.random()*360;
+  this.spin=Math.random()*6-3;
+  this.drift=(Math.random()-0.5)*1.5;
+  this.life=1;
+}
+
+function startConfetti(){
+  for(let i=0;i<120;i++){
+    const p=new ConfPiece();
+    p.y=Math.random()*confCanvas.height;
+    confPieces.push(p);
+  }
+  animConf();
+  setInterval(()=>{
+    for(let i=0;i<3;i++) confPieces.push(new ConfPiece());
+  },80);
+}
+
+function animConf(){
+  confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+  confPieces.forEach((p,i)=>{
+    p.y+=p.speed; p.x+=p.drift; p.angle+=p.spin;
+    confCtx.save();
+    confCtx.translate(p.x,p.y);
+    confCtx.rotate(p.angle*Math.PI/180);
+    confCtx.fillStyle=p.color;
+    confCtx.globalAlpha=p.life;
+    confCtx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+    confCtx.restore();
+    if(p.y>confCanvas.height+20) confPieces.splice(i,1);
+  });
+  requestAnimationFrame(animConf);
+}
+
+/* ===================== SCROLL FRAME REVEAL ===================== */
+function initScrollObserver(){
+  const frames=document.querySelectorAll('.photo-frame');
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach((e,idx)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in-view'),idx*150);
+      }
+    });
+  },{threshold:0.15});
+  frames.forEach(f=>obs.observe(f));
+}
+
+/* ===================== NAME UPDATE ===================== */
+const wishes=[
+  "On this wonderful day, may your heart be filled with joy, your soul with peace, and your life with endless love. You deserve everything beautiful!",
+  "You are absolutely amazing and the world is so lucky to have you. Shine bright today and always — this is YOUR day!",
+  "May this birthday be the beginning of a year full of laughter, adventures, and memories you'll cherish forever!",
+  "Every year you grow more beautiful, more wise, and more wonderful. Happy birthday, gorgeous — may life give you all you deserve!"
+];
+let wishIdx=0;
+function updateName(){
+  const input=document.getElementById('nameInput').value.trim();
+  document.getElementById('wishName').textContent=input?`${input} 🎀`:'Princess 🎀';
+  wishIdx=(wishIdx+1)%wishes.length;
+  document.getElementById('wishText').textContent=wishes[wishIdx];
+  // mini confetti burst
+  for(let i=0;i<20;i++) confPieces.push(new ConfPiece());
+}
+document.getElementById('nameInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')updateName();});
+
+/* ===================== HERO IMAGE UPLOAD ===================== */
+document.getElementById('hero-upload')?.addEventListener('change',function(){
+  const file=this.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById('hero-img');
+    img.src=e.target.result;
+    img.style.display='block';
+    document.getElementById('hero-placeholder').style.display='none';
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ===================== FRAME IMAGE UPLOAD ===================== */
+function loadFrameImg(input,imgId,placeholderId){
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById(imgId);
+    img.src=e.target.result;
+    img.style.display='block';
+    const ph=img.parentElement.querySelector('.frame-placeholder');
+    if(ph) ph.style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ===================== RESIZE ===================== */
+window.addEventListener('resize',()=>{
+  fwCanvas.width=window.innerWidth;
+  fwCanvas.height=window.innerHeight;
+  if(confCanvas.style.display!=='none'){
+    confCanvas.width=window.innerWidth;
+    confCanvas.height=window.innerHeight;
+  }
+});
+</script>
+</body>
+</html>
